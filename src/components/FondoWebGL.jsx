@@ -67,7 +67,12 @@ export default function FondoWebGL() {
   useEffect(() => {
     if (sinMovimiento()) return;
     if (!hayWebGL()) return;
-    if (window.innerWidth < 760) return;
+
+    // respetar el modo de ahorro de datos y los equipos con poca memoria
+    const con = navigator.connection;
+    if (con?.saveData) return;
+    if (navigator.deviceMemory && navigator.deviceMemory < 2) return;
+
     setPermitido(true);
   }, []);
 
@@ -89,18 +94,25 @@ export default function FondoWebGL() {
       const ancho = () => nodo.clientWidth;
       const alto = () => nodo.clientHeight;
 
+      // en pantallas chicas se baja la densidad de la malla y la resolución:
+      // el mismo gesto visual con una fracción del costo de dibujado
+      const movil = window.innerWidth < 760;
+      const calidad = movil
+        ? { seg: [26, 18], pixeles: 1, fps: 30 }
+        : { seg: [70, 34], pixeles: Math.min(window.devicePixelRatio, 1.75), fps: 60 };
+
       const escena = new Scene();
       const camara = new PerspectiveCamera(48, ancho() / alto(), 0.1, 100);
       camara.position.set(0, -4.6, 5.8);
       camara.lookAt(0, 0.4, 0);
 
       const render = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
-      render.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+      render.setPixelRatio(calidad.pixeles);
       render.setSize(ancho(), alto());
       render.setClearColor(0x000000, 0);
       nodo.appendChild(render.domElement);
 
-      const plano = new PlaneGeometry(34, 15, 70, 34);
+      const plano = new PlaneGeometry(34, 15, calidad.seg[0], calidad.seg[1]);
       const rejilla = new WireframeGeometry(plano);
 
       const mat = new ShaderMaterial({
@@ -134,14 +146,18 @@ export default function FondoWebGL() {
       document.addEventListener('visibilitychange', alCambiarPestana);
 
       const reloj = new Clock();
-      let bucle;
-      const dibujar = () => {
+      const intervalo = 1000 / calidad.fps;
+      let bucle, ultimo = 0;
+
+      const dibujar = (t) => {
         bucle = requestAnimationFrame(dibujar);
         if (!visible) return;
+        if (t - ultimo < intervalo) return;
+        ultimo = t;
         mat.uniforms.uTiempo.value = reloj.getElapsedTime() * 0.32;
         render.render(escena, camara);
       };
-      dibujar();
+      bucle = requestAnimationFrame(dibujar);
 
       limpiar = () => {
         cancelAnimationFrame(bucle);

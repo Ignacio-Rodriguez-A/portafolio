@@ -883,3 +883,13 @@ a.proyecto-marca:hover .marca-logo { background: #FFFFFF; }
   transition: color .2s ease, border-color .2s ease;
 }
 .visita:hover .visita-cta { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* la malla en teléfono: más abajo y más tenue, para no competir con el titular */
+@media (max-width: 760px) {
+  .fondo-webgl {
+    top: 28%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 86%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 86%, transparent 100%);
+    opacity: .75;
+  }
+}
