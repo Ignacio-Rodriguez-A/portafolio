@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="t d">
+<title id="t">Arquitectura de la plataforma de datos de riesgo de incendios forestales</title>
+<desc id="d">Cloud Scheduler dispara productores en Cloud Run que publican en Pub/Sub; un consumidor escribe en BigQuery, donde la capa cruda alimenta un modelo dimensional y un modelo de BigQuery ML.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 0 L10 5 L0 10 z" fill="#FF4D8D"/>
+  </marker>
+</defs>
+<style>
+  .bx { fill:#131313; stroke:#232323; }
+  .bx-on { fill:#131313; stroke:#FF4D8D; }
+  .ttl { font-family:'Sofia Sans Condensed',Arial,sans-serif; font-weight:800; font-size:21px; fill:#FFFFFF; text-transform:uppercase; }
+  .sub { font-family:'Spline Sans Mono',monospace; font-size:10.5px; fill:#8A8A8A; letter-spacing:.06em; }
+  .tag { font-family:'Spline Sans Mono',monospace; font-size:9.5px; fill:#FF4D8D; letter-spacing:.18em; }
+  .lbl { font-family:'Spline Sans Mono',monospace; font-size:9.5px; fill:#5A5A5A; letter-spacing:.14em; }
+  .ln { stroke:#FF4D8D; stroke-width:1.4; fill:none; marker-end:url(#a); }
+  .lnq { stroke:#232323; stroke-width:1.4; fill:none; }
+</style>
+
+<rect width="1200" height="520" fill="#0A0A0A"/>
+
+<text x="48" y="52" class="tag">ARQUITECTURA · INGESTA BATCH Y STREAMING EN GOOGLE CLOUD</text>
+
+<text x="48" y="104" class="lbl">01 · ORQUESTACIÓN</text>
+<rect x="48" y="118" width="196" height="88" class="bx-on"/>
+<text x="68" y="152" class="ttl">Cloud Scheduler</text>
+<text x="68" y="176" class="sub">Disparo horario y diario</text>
+
+<text x="304" y="104" class="lbl">02 · EXTRACCIÓN</text>
+<rect x="304" y="118" width="196" height="88" class="bx"/>
+<text x="324" y="152" class="ttl">Cloud Run</text>
+<text x="324" y="176" class="sub">Productores en Python</text>
+
+<text x="560" y="104" class="lbl">03 · DESACOPLE</text>
+<rect x="560" y="118" width="196" height="88" class="bx-on"/>
+<text x="580" y="152" class="ttl">Pub/Sub</text>
+<text x="580" y="176" class="sub">Tópico y suscripción</text>
+
+<text x="816" y="104" class="lbl">04 · CARGA</text>
+<rect x="816" y="118" width="196" height="88" class="bx"/>
+<text x="836" y="152" class="ttl">Cloud Run</text>
+<text x="836" y="176" class="sub">Consumidor streaming</text>
+
+<line x1="244" y1="162" x2="296" y2="162" class="ln"/>
+<line x1="500" y1="162" x2="552" y2="162" class="ln"/>
+<line x1="756" y1="162" x2="808" y2="162" class="ln"/>
+
+<path d="M914 206 L914 250 L262 250 L262 292" class="ln"/>
+
+<text x="48" y="286" class="lbl">05 · ALMACENAMIENTO</text>
+<rect x="48" y="300" width="452" height="88" class="bx-on"/>
+<text x="68" y="334" class="ttl">BigQuery — capa cruda</text>
+<text x="68" y="358" class="sub">Inmutable · trazabilidad de ingesta</text>
+
+<line x1="500" y1="344" x2="552" y2="344" class="ln"/>
+
+<text x="560" y="286" class="lbl">06 · MODELO</text>
+<rect x="560" y="300" width="196" height="88" class="bx"/>
+<text x="580" y="334" class="ttl">Esquema estrella</text>
+<text x="580" y="358" class="sub">Hechos y dimensiones</text>
+
+<line x1="756" y1="344" x2="808" y2="344" class="ln"/>
+
+<text x="816" y="286" class="lbl">07 · PREDICCIÓN</text>
+<rect x="816" y="300" width="196" height="88" class="bx-on"/>
+<text x="836" y="334" class="ttl">BigQuery ML</text>
+<text x="836" y="358" class="sub">Riesgo por comuna</text>
+
+<line x1="1012" y1="344" x2="1064" y2="344" class="ln"/>
+<rect x="1064" y="300" width="88" height="88" class="bx"/>
+<text x="1084" y="334" class="ttl" style="font-size:17px">Power BI</text>
+<text x="1084" y="358" class="sub" style="font-size:9px">Dashboard</text>
+
+<line x1="48" y1="432" x2="1152" y2="432" class="lnq"/>
+<text x="48" y="464" class="lbl">FUENTES</text>
+<text x="48" y="488" class="sub">CONAF · 18 años de registros históricos     ·     API meteorológica REST     ·     MINSAL · establecimientos de salud</text>
+</svg>
